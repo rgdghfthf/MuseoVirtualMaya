@@ -1,7 +1,44 @@
 
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
+  const [piezas, setPiezas] = useState([])
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function obtenerPiezas() {
+      try {
+        const respuesta = await fetch(
+          'http://localhost:3000/api/piezas',
+          { signal: controller.signal }
+        )
+
+        if (!respuesta.ok) {
+          throw new Error('No se pudieron obtener las piezas')
+        }
+
+        const datos = await respuesta.json()
+        setPiezas(datos)
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          setError('No se pudo conectar con el servidor.')
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setCargando(false)
+        }
+      }
+    }
+
+    obtenerPiezas()
+
+    return () => controller.abort()
+  }, [])
+
   return (
     <div className="museo">
       <header className="encabezado">
@@ -33,24 +70,39 @@ function App() {
         <section className="contenido" id="coleccion">
           <h2>Nuestra colección</h2>
           <p>
-            Próximamente podrás explorar tres piezas
-            arqueológicas recreadas en 3D.
+            Conoce las piezas de nuestro museo virtual.
           </p>
+
+          {cargando && <p>Cargando piezas...</p>}
+
+          {error && <p role="alert">{error}</p>}
+
+          {!cargando && !error && (
+            <div className="galeria">
+              {piezas.map((pieza) => (
+                <article className="tarjeta" key={pieza.id}>
+                  <div className="icono-pieza">🏺</div>
+                  <h3>{pieza.nombre}</h3>
+                  <p>{pieza.descripcion}</p>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="contenido" id="experiencias">
           <h2>Experiencias interactivas</h2>
           <p>
-            Recorre nuestra sala virtual y descubre
-            las piezas mediante realidad aumentada.
+            Próximamente podrás recorrer una sala virtual
+            y explorar piezas mediante realidad aumentada.
           </p>
         </section>
 
         <section className="contenido" id="tienda">
           <h2>Tienda de réplicas</h2>
           <p>
-            Conoce nuestras réplicas inspiradas
-            en el patrimonio cultural maya.
+            Próximamente podrás consultar nuestro catálogo
+            de réplicas y realizar compras de prueba.
           </p>
         </section>
       </main>

@@ -104,3 +104,46 @@ footer {
     padding: 65px 7%;
   }
 }
+
+
+/* Galería de piezas arqueológicas */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.tarjeta {
+  background-color: white;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-8px);
+}
+
+.icono-pieza {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.tarjeta h3 {
+  color: #173d32;
+  font-size: 22px;
+}
+
+.tarjeta p {
+  color: #555;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+}
