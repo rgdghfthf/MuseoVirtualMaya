@@ -1,0 +1,404 @@
+/* SALA VIRTUAL 3D — tema oscuro (tokens en index.css) */
+
+.sala-virtual {
+  position: relative;
+  padding: 110px 7% 90px;
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(63, 181, 151, 0.12), transparent 70%),
+    var(--piedra);
+  color: var(--hueso);
+  text-align: center;
+}
+
+/* Greca escalonada en el borde superior */
+.sala-virtual::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 16px;
+  background-color: var(--obsidiana);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M1 14V2h13v10H5V6h5' fill='none' stroke='%23d6ae5e' stroke-opacity='.7' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* ───────── ENCABEZADO ───────── */
+
+.sala-encabezado h2 {
+  margin: 0;
+  color: var(--hueso);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.sala-encabezado h2::after {
+  content: '';
+  display: block;
+  width: 170px;
+  height: 14px;
+  margin: 22px auto 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='14' viewBox='0 0 170 14'%3E%3Cpath d='M0 7H68M102 7H170' stroke='%23d6ae5e' stroke-opacity='.55' stroke-width='1'/%3E%3Cpath d='M85 1l6 6-6 6-6-6z' fill='%23d6ae5e'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.sala-encabezado p {
+  max-width: 60ch;
+  margin: 0 auto 36px;
+  color: var(--niebla);
+  line-height: 1.8;
+}
+
+/* ───────── INSTRUCCIONES ───────── */
+
+.sala-instrucciones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  background: var(--obsidiana);
+  color: var(--niebla);
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.sala-instrucciones span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(236, 229, 212, 0.04);
+  border: 1px solid var(--linea-suave);
+  border-radius: 999px;
+}
+
+.sala-instrucciones strong {
+  color: var(--oro-claro);
+  font-weight: 600;
+}
+
+/* ───────── BARRA ───────── */
+
+.sala-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 16px;
+  padding: 14px 20px;
+  background: var(--piedra-2);
+  color: var(--hueso);
+  border: 1px solid var(--linea-suave);
+  border-radius: 4px;
+}
+
+.sala-barra > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sala-barra > span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--jade);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px var(--jade);
+}
+
+/* ───────── ESCENA 3D ───────── */
+
+.sala-contenedor-3d {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  overflow: hidden;
+  border: 1px solid var(--oro-oscuro);
+  border-radius: 4px;
+  background: #050807;
+  box-shadow:
+    0 0 0 8px var(--obsidiana),
+    0 0 0 9px var(--linea),
+    var(--sombra);
+}
+
+.sala-contenedor-3d a-scene {
+  width: 100%;
+  height: 100%;
+}
+
+.sala-contenedor-3d:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #050807;
+}
+
+.sala-controles-fullscreen {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ───────── FICHA CULTURAL ───────── */
+
+.sala-informacion h3,
+.sala-informacion-fullscreen h3 {
+  margin-top: 0;
+  color: var(--hueso);
+}
+
+.sala-informacion strong,
+.sala-informacion-fullscreen strong {
+  color: var(--jade);
+}
+
+.sala-informacion-fullscreen {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: min(580px, 90%);
+  max-height: 45vh;
+  overflow-y: auto;
+  padding: 22px 26px;
+  background: rgba(11, 18, 16, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--hueso);
+  border: 1px solid var(--linea);
+  border-top: 2px solid var(--oro);
+  border-radius: 4px;
+  text-align: left;
+  box-shadow: var(--sombra);
+  animation: sala-sube 0.28s ease;
+}
+
+.sala-informacion-fullscreen h3 {
+  font-size: 28px;
+}
+
+.sala-informacion-fullscreen p {
+  margin: 10px 0;
+  color: var(--niebla);
+  line-height: 1.7;
+}
+
+.sala-informacion {
+  min-height: 90px;
+  margin-top: 28px;
+  padding: 28px 32px;
+  background: linear-gradient(180deg, var(--piedra-2), var(--piedra));
+  border: 1px solid var(--linea-suave);
+  border-left: 3px solid var(--jade);
+  border-radius: 4px;
+  text-align: left;
+  animation: sala-sube 0.28s ease;
+}
+
+.sala-informacion h3 {
+  font-size: 32px;
+}
+
+.sala-informacion p {
+  max-width: 70ch;
+  color: var(--niebla);
+  line-height: 1.8;
+}
+
+.sala-informacion > p:only-child {
+  margin: 0;
+  max-width: none;
+  color: var(--niebla-2);
+  text-align: center;
+}
+
+.sala-informacion > p:only-child::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 0 auto 12px;
+  background: var(--oro);
+  transform: rotate(45deg);
+}
+
+@keyframes sala-sube {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ───────── BOTONES ───────── */
+
+.sala-boton {
+  padding: 12px 22px;
+  background: var(--oro);
+  color: var(--obsidiana);
+  border: 1px solid var(--oro);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sala-boton:hover {
+  background: var(--oro-claro);
+  box-shadow: 0 8px 22px rgba(214, 174, 94, 0.25);
+}
+
+.sala-boton:focus-visible {
+  outline: 2px solid var(--oro-claro);
+  outline-offset: 3px;
+}
+
+.sala-boton-salir {
+  background: transparent;
+  color: var(--hueso);
+  border-color: var(--linea);
+}
+
+.sala-boton-salir:hover {
+  background: rgba(236, 229, 212, 0.08);
+  box-shadow: none;
+}
+
+.sala-error {
+  margin-top: 15px;
+  padding: 12px 16px;
+  color: #f4a39a;
+  font-weight: 600;
+  background: rgba(214, 90, 80, 0.1);
+  border: 1px solid rgba(214, 90, 80, 0.4);
+  border-radius: 2px;
+}
+
+/* ───────── RESPONSIVE ───────── */
+
+@media (max-width: 768px) {
+  .sala-virtual {
+    padding: 76px 4% 56px;
+  }
+
+  .sala-contenedor-3d {
+    height: 440px;
+    box-shadow: 0 0 0 4px var(--obsidiana), var(--sombra);
+  }
+
+  .sala-contenedor-3d:fullscreen {
+    height: 100vh;
+  }
+
+  .sala-instrucciones {
+    flex-direction: column;
+  }
+
+  .sala-barra {
+    justify-content: center;
+  }
+
+  .sala-informacion {
+    padding: 22px;
+  }
+
+  .sala-controles-fullscreen {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    gap: 8px;
+  }
+
+  .sala-controles-fullscreen .sala-boton {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .sala-informacion-fullscreen {
+    bottom: 15px;
+    padding: 16px;
+    max-height: 48vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sala-informacion,
+  .sala-informacion-fullscreen {
+    animation: none;
+  }
+
+  .sala-boton {
+    transition: none;
+  }
+}
+
+/* CONTROLES TÁCTILES DE LA SALA 3D */
+
+.sala-controles-tactiles {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .sala-controles-tactiles {
+    position: absolute;
+    bottom: 180px;
+    left: 15px;
+    z-index: 30;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .sala-controles-tactiles-fila {
+    display: flex;
+    gap: 6px;
+  }
+
+  .sala-controles-tactiles button {
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid #d6ae5e;
+    border-radius: 12px;
+
+    background: rgba(11, 18, 16, 0.88);
+    color: #f5dfaa;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .sala-controles-tactiles button:active {
+    background: #d6ae5e;
+    color: #111816;
+  }
+}

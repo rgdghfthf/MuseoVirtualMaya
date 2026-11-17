@@ -1,0 +1,201 @@
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.museo {
+  min-height: 100vh;
+  background-color: #f5f0e6;
+  color: #263b30;
+}
+
+.encabezado {
+  background-color: #173d32;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.encabezado h2 {
+  margin: 0;
+  color: #e4bd69;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #e4bd69;
+}
+
+.portada {
+  min-height: 430px;
+  padding: 80px 8%;
+  background: linear-gradient(135deg, #173d32, #39654d);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.portada h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  max-width: 750px;
+  margin: 0 0 20px;
+}
+
+.portada p {
+  font-size: 18px;
+  max-width: 650px;
+  line-height: 1.7;
+}
+
+.boton {
+  background-color: #e4bd69;
+  color: #173d32;
+  padding: 14px 25px;
+  margin-top: 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contenido {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.contenido:nth-child(odd) {
+  background-color: #eae2d2;
+}
+
+footer {
+  background-color: #173d32;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  .encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  .portada {
+    padding: 65px 7%;
+  }
+}
+
+
+/* Galería de piezas arqueológicas */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.tarjeta {
+  background-color: white;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-8px);
+}
+
+.icono-pieza {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.tarjeta h3 {
+  color: #173d32;
+  font-size: 22px;
+}
+
+.tarjeta p {
+  color: #555;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+}
+/* Fotografías del catálogo maya */
+
+.imagen-pieza {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.tarjeta {
+  overflow: hidden;
+}
+
+
+/* FILTROS DEL CATÁLOGO */
+
+.filtros-catalogo {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.filtro {
+  background-color: white;
+  color: #173d32;
+  border: 2px solid #173d32;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filtro:hover {
+  background-color: #e4bd69;
+  color: #173d32;
+}
+
+.filtro.activo {
+  background-color: #173d32;
+  color: white;
+}
+
+.filtro:focus-visible {
+  outline: 3px solid #e4bd69;
+  outline-offset: 3px;
+}

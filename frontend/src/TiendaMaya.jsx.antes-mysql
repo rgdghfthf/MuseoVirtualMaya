@@ -1,0 +1,98 @@
+import { useState } from 'react'
+import './TiendaMaya.css'
+
+const productos = [
+  { id: 1, nombre: 'Réplica de máscara maya', precio: 450, descripcion: 'Pieza decorativa inspirada en el arte maya.', imagen: '/imagenes/piezas/mascara-maya.jpg' },
+  { id: 2, nombre: 'Réplica de estela maya', precio: 380, descripcion: 'Monumento decorativo inspirado en las estelas mayas.', imagen: '/imagenes/piezas/estela-maya.jpg' },
+  { id: 3, nombre: 'Réplica de vasija maya', precio: 320, descripcion: 'Cerámica decorativa inspirada en el arte maya.', imagen: '/imagenes/piezas/vasija-maya.jpg' },
+]
+
+const moneda = (cantidad) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(cantidad)
+
+export default function TiendaMaya() {
+  const [carrito, setCarrito] = useState({})
+  const [mostrarCarrito, setMostrarCarrito] = useState(false)
+  const [pedidoRealizado, setPedidoRealizado] = useState(false)
+
+  const articulos = productos.filter((producto) => (carrito[producto.id] || 0) > 0)
+  const unidades = articulos.reduce((total, producto) => total + carrito[producto.id], 0)
+  const total = articulos.reduce((suma, producto) => suma + producto.precio * carrito[producto.id], 0)
+
+  function cambiarCantidad(id, cambio) {
+    setPedidoRealizado(false)
+    setCarrito((actual) => {
+      const cantidad = Math.max(0, (actual[id] || 0) + cambio)
+      const nuevo = { ...actual }
+      if (cantidad === 0) delete nuevo[id]
+      else nuevo[id] = cantidad
+      return nuevo
+    })
+  }
+
+  function finalizarPedido() {
+    if (unidades === 0) return
+    setPedidoRealizado(true)
+    setCarrito({})
+  }
+
+  return (
+    <section className="contenido tienda-maya" id="tienda">
+      <h2>Tienda de réplicas mayas</h2>
+      <p>Descubre réplicas decorativas inspiradas en la cultura maya. Esta es una tienda de demostración: no se realizan pagos ni envíos reales.</p>
+
+      <div className="tienda-acciones">
+        <button className="tienda-boton" type="button" onClick={() => setMostrarCarrito((valor) => !valor)} aria-expanded={mostrarCarrito} aria-controls="carrito-maya">
+          {mostrarCarrito ? 'Ocultar carrito' : `Ver carrito (${unidades})`}
+        </button>
+      </div>
+
+      <div className="tienda-productos">
+        {productos.map((producto) => (
+          <article className="tienda-producto" key={producto.id}>
+            <img src={producto.imagen} alt={producto.nombre} loading="lazy" />
+            <h3>{producto.nombre}</h3>
+            <p>{producto.descripcion}</p>
+            <strong className="tienda-precio">{moneda(producto.precio)}</strong>
+            <button className="tienda-boton" type="button" onClick={() => cambiarCantidad(producto.id, 1)}>
+              Agregar al carrito
+            </button>
+          </article>
+        ))}
+      </div>
+
+      {mostrarCarrito && (
+        <div className="tienda-carrito" id="carrito-maya">
+          <h3>Mi carrito</h3>
+          {articulos.length === 0 ? (
+            <p>Tu carrito está vacío.</p>
+          ) : (
+            <>
+              <ul className="tienda-lista">
+                {articulos.map((producto) => (
+                  <li key={producto.id}>
+                    <div>
+                      <strong>{producto.nombre}</strong>
+                      <span>{moneda(producto.precio)} por unidad</span>
+                    </div>
+                    <div className="tienda-cantidad">
+                      <button type="button" onClick={() => cambiarCantidad(producto.id, -1)} aria-label={`Quitar una unidad de ${producto.nombre}`}>−</button>
+                      <span aria-label={`Cantidad: ${carrito[producto.id]}`}>{carrito[producto.id]}</span>
+                      <button type="button" onClick={() => cambiarCantidad(producto.id, 1)} aria-label={`Agregar una unidad de ${producto.nombre}`}>+</button>
+                    </div>
+                    <strong>{moneda(producto.precio * carrito[producto.id])}</strong>
+                  </li>
+                ))}
+              </ul>
+              <p className="tienda-total"><strong>Total: {moneda(total)}</strong></p>
+              <button className="tienda-boton" type="button" onClick={finalizarPedido}>Finalizar pedido de prueba</button>
+            </>
+          )}
+        </div>
+      )}
+
+      {pedidoRealizado && (
+        <p className="tienda-confirmacion" role="status">¡Pedido de prueba completado! No se realizó ningún cobro ni se guardaron datos.</p>
+      )}
+    </section>
+  )
+}

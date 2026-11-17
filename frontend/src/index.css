@@ -1,23 +1,1239 @@
-
-:root {
-  font-family: Arial, Helvetica, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* {
-  box-sizing: border-box;
-}
+/* ─────────────────────────────────────────────
+   MUSEO VIRTUAL MAYA — ESTILOS PRINCIPALES
+   Tokens de color y tipografía en index.css
+   ───────────────────────────────────────────── */
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
-body {
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: var(--oro);
+  color: var(--obsidiana);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.museo {
+  min-height: 100vh;
+  background: var(--basalto);
+  color: var(--hueso);
+}
+
+/* ───────── ENCABEZADO ───────── */
+
+.encabezado {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding: 26px 7%;
+  background: linear-gradient(180deg, rgba(3, 6, 5, 0.75), transparent);
+  border-bottom: 1px solid transparent;
+  transition: padding 0.4s ease, background-color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.encabezado.desplazado {
+  padding: 14px 7%;
+  background: rgba(5, 9, 8, 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-bottom-color: var(--linea);
+}
+
+.encabezado h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   margin: 0;
-  min-width: 320px;
+  color: var(--oro-claro);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-button, a {
-  font: inherit;
+.encabezado h2::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--oro);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 4px rgba(214, 174, 94, 0.18), 0 0 18px var(--oro);
+}
+
+nav {
+  display: flex;
+  gap: 6px 30px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  position: relative;
+  padding: 6px 0;
+  color: #c3cbc4;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--oro);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--oro-claro);
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
+}
+
+nav a:focus-visible,
+.boton:focus-visible,
+.boton-detalles:focus-visible,
+.modal-cerrar:focus-visible,
+.filtro:focus-visible,
+.boton-volver-experiencias:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ───────── PORTADA ───────── */
+
+/* Textura de piedra tallada: cuadrícula muy tenue */
+/* Pirámide escalonada en línea dorada */
+.boton {
+  display: inline-block;
+  padding: 15px 30px;
+  border: 1px solid var(--oro);
+  border-radius: 2px;
+  background: var(--oro);
+  color: var(--obsidiana);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.boton:hover {
+  background: var(--oro-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(214, 174, 94, 0.28);
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--oro-claro);
+}
+
+.boton-secundario:hover {
+  background: rgba(214, 174, 94, 0.1);
+  box-shadow: none;
+}
+
+/* Franja de datos bajo la portada */
+/* ───────── SECCIONES ───────── */
+
+/* Grano de película sobre todo el sitio */
+.museo::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.contenido {
+  position: relative;
+  padding: 150px 8% 130px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.contenido:nth-child(even) {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(63, 181, 151, 0.08), transparent 70%),
+    var(--piedra);
+}
+
+/* Numeral gigante de sección, en contorno dorado */
+.numero-seccion {
+  position: absolute;
+  z-index: 0;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: transparent;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(150px, 24vw, 320px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1px rgba(214, 174, 94, 0.2);
+  pointer-events: none;
+  user-select: none;
+}
+
+.contenido > *:not(.numero-seccion),
+.sala-virtual > *:not(.numero-seccion) {
+  position: relative;
+  z-index: 1;
+}
+
+.etiqueta-seccion {
+  display: block;
+  margin: 0 0 16px;
+  color: var(--jade);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.contenido h2 {
+  margin: 0;
+  color: var(--hueso);
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+/* Divisor con rombo bajo cada título */
+.contenido h2::after {
+  content: '';
+  display: block;
+  width: 190px;
+  height: 14px;
+  margin: 26px auto 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='14' viewBox='0 0 170 14'%3E%3Cpath d='M0 7H68M102 7H170' stroke='%23d6ae5e' stroke-opacity='.55' stroke-width='1'/%3E%3Cpath d='M85 1l6 6-6 6-6-6z' fill='%23d6ae5e'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.contenido > p {
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--niebla);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+/* Aparición al hacer scroll */
+.js-reveal .revelar {
+  opacity: 0;
+  transform: translateY(46px);
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0s),
+    transform 1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0s);
+}
+
+.js-reveal .revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ───────── GALERÍA ───────── */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  margin-top: 64px;
+}
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px 34px;
+  background: linear-gradient(180deg, var(--piedra-2), var(--piedra));
+  border: 1px solid var(--linea-suave);
+  border-radius: 4px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1),
+    border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Luz que sigue al mouse */
+.tarjeta::after,
+.tienda-producto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(214, 174, 94, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.tarjeta:hover::after,
+.tienda-producto:hover::after {
+  opacity: 1;
+}
+
+.tarjeta:hover {
+  transform: translateY(-10px);
+  border-color: var(--linea);
+  box-shadow: var(--sombra), 0 0 60px rgba(63, 181, 151, 0.1);
+}
+
+.tarjeta-indice {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  z-index: 2;
+  color: var(--oro);
+  font-family: var(--fuente-titulo);
+  font-size: 22px;
+  font-style: italic;
+  letter-spacing: 0.1em;
+}
+
+/* Arco maya escalonado (bóveda de ménsulas) */
+.arco {
+  position: relative;
+  margin: 24px 4px 30px;
+  filter: drop-shadow(0 0 1px var(--oro))
+    drop-shadow(0 22px 28px rgba(0, 0, 0, 0.55));
+}
+
+.arco::before {
+  content: '';
+  display: block;
+  padding-top: 118%;
+}
+
+.arco img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  background: var(--obsidiana);
+  clip-path: polygon(
+    0 100%, 0 30%, 9% 30%, 9% 21%, 18% 21%, 18% 12%, 27% 12%, 27% 4%,
+    36% 4%, 36% 0, 64% 0, 64% 4%, 73% 4%, 73% 12%, 82% 12%, 82% 21%,
+    91% 21%, 91% 30%, 100% 30%, 100% 100%
+  );
+  filter: saturate(0.95) contrast(1.05);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1),
+    filter 0.5s ease;
+}
+
+.tarjeta:hover .arco img {
+  transform: scale(1.07);
+  filter: saturate(1.1) contrast(1.08);
+}
+
+.imagen-pieza {
+  display: block;
+}
+
+.tarjeta h3 {
+  margin: 0 14px 4px;
+  color: var(--hueso);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tarjeta h3::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  margin: 16px auto 0;
+  background: var(--oro);
+}
+
+.tarjeta p {
+  margin: 16px 10px 0;
+  color: var(--niebla);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.tarjeta p strong {
+  color: var(--jade);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.tarjeta .boton-detalles {
+  margin-top: auto;
+  align-self: center;
+}
+
+.tarjeta > p:nth-of-type(2) {
+  margin-bottom: 24px;
+}
+
+/* ───────── FILTROS ───────── */
+
+.filtros-catalogo {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 34px 0 0;
+}
+
+.filtro {
+  padding: 10px 22px;
+  background: transparent;
+  color: var(--niebla);
+  border: 1px solid var(--linea-suave);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filtro:hover {
+  color: var(--oro-claro);
+  border-color: var(--oro);
+}
+
+.filtro.activo {
+  background: var(--oro);
+  color: var(--obsidiana);
+  border-color: var(--oro);
+}
+
+/* ───────── BOTONES ───────── */
+
+.boton-detalles {
+  margin-top: 18px;
+  padding: 12px 26px;
+  background: transparent;
+  color: var(--oro-claro);
+  border: 1px solid var(--oro);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.boton-detalles:hover {
+  background: var(--oro);
+  color: var(--obsidiana);
+  box-shadow: 0 8px 24px rgba(214, 174, 94, 0.25);
+}
+
+/* ───────── VENTANA DE DETALLES ───────── */
+
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 6, 5, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.modal-contenido {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 36px;
+  background: linear-gradient(180deg, var(--piedra-2), var(--piedra));
+  color: var(--hueso);
+  border: 1px solid var(--linea);
+  border-top: 2px solid var(--oro);
+  border-radius: 4px;
+  text-align: center;
+  box-shadow: var(--sombra);
+  animation: modal-aparece 0.3s ease;
+}
+
+@keyframes modal-aparece {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(7, 12, 11, 0.6);
+  border: 1px solid var(--linea-suave);
+  border-radius: 50%;
+  color: var(--hueso);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-cerrar:hover {
+  background: var(--oro);
+  color: var(--obsidiana);
+}
+
+.modal-imagen {
+  width: 100%;
+  max-height: 360px;
+  margin-bottom: 24px;
+  object-fit: contain;
+  background: var(--obsidiana);
+  border: 1px solid var(--linea-suave);
+  border-radius: 2px;
+}
+
+.modal-contenido h2 {
+  margin: 0 0 6px;
+  color: var(--hueso);
+  font-size: 38px;
+  font-weight: 500;
+}
+
+.modal-contenido h2::after {
+  content: '';
+  display: block;
+  width: 130px;
+  height: 14px;
+  margin: 14px auto 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='14' viewBox='0 0 170 14'%3E%3Cpath d='M0 7H68M102 7H170' stroke='%23d6ae5e' stroke-opacity='.55' stroke-width='1'/%3E%3Cpath d='M85 1l6 6-6 6-6-6z' fill='%23d6ae5e'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.modal-contenido h3 {
+  margin: 28px 0 8px;
+  color: var(--oro-claro);
+  font-size: 13px;
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.modal-contenido p {
+  color: var(--niebla);
+  line-height: 1.8;
+}
+
+.modal-contenido p strong {
+  color: var(--jade);
+}
+
+/* ───────── PIE DE PÁGINA ───────── */
+
+footer {
+  position: relative;
+  padding: 90px 7% 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 80% at 50% 120%, rgba(63, 181, 151, 0.16), transparent 70%),
+    var(--obsidiana);
+  color: var(--niebla);
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Greca escalonada en el borde superior */
+footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 16px;
+  background-color: #040807;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M1 14V2h13v10H5V6h5' fill='none' stroke='%23d6ae5e' stroke-opacity='.7' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.footer-contenido {
+  display: grid;
+  justify-items: center;
+  gap: 30px;
+}
+
+.footer-marca {
+  display: block;
+  background: linear-gradient(100deg, #f6dc9a, var(--oro) 50%, var(--jade-claro));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(38px, 7vw, 84px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+footer nav {
+  justify-content: center;
+}
+
+/* ───────── MENSAJES ───────── */
+
+.contenido > p[role='alert'] {
+  color: #f0a8a0;
+}
+
+/* ───────── EXPERIENCIAS INTERACTIVAS ───────── */
+
+.menu-experiencias {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 44px;
+}
+
+.tarjeta-experiencia {
+  align-items: center;
+  justify-content: space-between;
+  padding: 36px 22px 30px;
+}
+
+.experiencia-icono {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 22px;
+  color: var(--jade-claro);
+  background: radial-gradient(circle, rgba(63, 181, 151, 0.18), rgba(63, 181, 151, 0.04));
+  border: 1px solid rgba(63, 181, 151, 0.4);
+  transform: rotate(45deg);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.experiencia-icono svg {
+  width: 30px;
+  height: 30px;
+  transform: rotate(-45deg);
+}
+
+.tarjeta-experiencia:hover .experiencia-icono {
+  transform: rotate(135deg);
+  border-color: var(--oro);
+}
+
+.tarjeta-experiencia:hover .experiencia-icono svg {
+  transform: rotate(-135deg);
+}
+
+.tarjeta-experiencia h3 {
+  font-size: 25px;
+}
+
+.tarjeta-experiencia p {
+  flex: 1;
+}
+
+.experiencia-abierta {
+  margin-top: 36px;
+}
+
+.boton-volver-experiencias {
+  margin-bottom: 18px;
+  padding: 11px 20px;
+  background: transparent;
+  color: var(--oro-claro);
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.boton-volver-experiencias:hover {
+  background: rgba(214, 174, 94, 0.1);
+  border-color: var(--oro);
+}
+
+/* Paneles de cada actividad (calendario, mapa, cuestionario, glifos) */
+.panel-experiencia {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px;
+  background: linear-gradient(180deg, var(--piedra-2), var(--piedra));
+  color: var(--hueso);
+  border: 1px solid var(--linea);
+  border-top: 2px solid var(--oro);
+  border-radius: 4px;
+  text-align: left;
+  box-shadow: var(--sombra);
+}
+
+.panel-experiencia.ancho {
+  max-width: 940px;
+}
+
+.panel-experiencia h2 {
+  margin: 0 0 10px;
+  color: var(--hueso);
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 500;
+}
+
+.panel-experiencia h2::after {
+  content: none;
+}
+
+.panel-experiencia h3 {
+  margin: 0 0 8px;
+  color: var(--hueso);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.panel-experiencia p {
+  color: var(--niebla);
+  line-height: 1.75;
+}
+
+.panel-experiencia p strong {
+  color: var(--jade);
+}
+
+.panel-experiencia label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--oro-claro);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.panel-experiencia input[type='date'] {
+  max-width: 100%;
+  padding: 12px 14px;
+  background: var(--obsidiana);
+  color: var(--hueso);
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+.panel-experiencia input[type='date']:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 2px;
+}
+
+.panel-experiencia .nota {
+  margin-top: 24px;
+  color: var(--niebla-2);
+  font-size: 13px;
+}
+
+.panel-experiencia .dato-grande {
+  margin: 4px 0 10px;
+  color: var(--oro-claro);
+  font-family: var(--fuente-titulo);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Tarjetas de resultado del calendario */
+.resultados-calendario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.resultado-calendario {
+  padding: 24px;
+  background: var(--obsidiana);
+  border: 1px solid var(--linea-suave);
+  border-left: 3px solid var(--jade);
+  border-radius: 2px;
+}
+
+.resultado-calendario h3 {
+  color: var(--jade-claro);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.resultado-calendario p:last-child {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+/* Cuestionario y jeroglíficos */
+.progreso {
+  height: 4px;
+  margin: 0 0 26px;
+  overflow: hidden;
+  background: var(--piedra-3);
+  border-radius: 4px;
+}
+
+.progreso > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--jade), var(--oro));
+  transition: width 0.4s ease;
+}
+
+.contador-pregunta {
+  margin: 0 0 12px;
+  color: var(--jade);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.opciones {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.opcion {
+  padding: 16px 20px;
+  background: var(--obsidiana);
+  color: var(--hueso);
+  border: 1px solid var(--linea-suave);
+  border-radius: 2px;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.opcion:hover:not(:disabled) {
+  border-color: var(--oro);
+  background: var(--piedra-3);
+  transform: translateX(4px);
+}
+
+.opcion:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 2px;
+}
+
+.opcion:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.opcion.correcta {
+  background: rgba(63, 181, 151, 0.16);
+  border-color: var(--jade);
+  color: var(--jade-claro);
+  opacity: 1;
+}
+
+.opcion.incorrecta {
+  background: rgba(214, 90, 80, 0.14);
+  border-color: #d65a50;
+  color: #f4b3ac;
+  opacity: 1;
+}
+
+.retroalimentacion {
+  margin-top: 26px;
+  padding: 22px 24px;
+  background: var(--obsidiana);
+  border: 1px solid var(--linea-suave);
+  border-left: 3px solid var(--oro);
+  border-radius: 2px;
+}
+
+.retroalimentacion .boton {
+  margin-top: 4px;
+}
+
+.puntuacion {
+  margin: 26px 0 0;
+  color: var(--niebla-2);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Mapa */
+.mapa-marco {
+  height: 420px;
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+}
+
+.mapa-marco .leaflet-container {
+  background: var(--obsidiana);
+  font-family: var(--fuente-texto);
+}
+
+.mapa-marco .leaflet-popup-content-wrapper,
+.mapa-marco .leaflet-popup-tip {
+  background: var(--piedra-2);
+  color: var(--hueso);
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+}
+
+.mapa-marco .leaflet-popup-content p {
+  margin: 4px 0 0;
+  color: var(--niebla);
+}
+
+.mapa-marco .leaflet-control-attribution {
+  background: rgba(7, 12, 11, 0.75);
+  color: var(--niebla-2);
+}
+
+.mapa-marco .leaflet-control-attribution a {
+  color: var(--oro);
+}
+
+.mapa-marco .leaflet-bar a {
+  background: var(--piedra-2);
+  color: var(--hueso);
+  border-bottom-color: var(--linea-suave);
+}
+
+.mapa-marco .leaflet-bar a:hover {
+  background: var(--piedra-3);
+  color: var(--oro-claro);
+}
+
+.mapa-ciudades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.mapa-ciudad {
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--niebla);
+  border: 1px solid var(--linea-suave);
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mapa-ciudad:hover {
+  color: var(--oro-claro);
+  border-color: var(--oro);
+}
+
+.mapa-ciudad.activa {
+  background: var(--oro);
+  color: var(--obsidiana);
+  border-color: var(--oro);
+  font-weight: 600;
+}
+
+.mapa-ficha {
+  margin-top: 24px;
+  padding: 26px 28px;
+  background: var(--obsidiana);
+  border: 1px solid var(--linea-suave);
+  border-left: 3px solid var(--jade);
+  border-radius: 2px;
+}
+
+.mapa-ficha h3 {
+  font-size: 30px;
+}
+
+.mapa-ficha a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 20px;
+  color: var(--oro-claro);
+  border: 1px solid var(--oro);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mapa-ficha a:hover {
+  background: var(--oro);
+  color: var(--obsidiana);
+}
+
+/* ───────── RESPONSIVO ───────── */
+
+@media (max-width: 1000px) {
+  .menu-experiencias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .galeria {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contenido {
+    padding: 76px 6%;
+  }
+
+  .modal-contenido {
+    padding: 26px 22px;
+  }
+
+  .modal-imagen {
+    max-height: 260px;
+  }
+
+  .panel-experiencia {
+    padding: 26px 20px;
+  }
+
+  .resultados-calendario {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 0;
+  }
+
+  .encabezado {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 4px 18px;
+  }
+
+  .menu-experiencias {
+    grid-template-columns: 1fr;
+  }
+
+  .mapa-marco {
+    height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-contenido {
+    animation: none;
+  }
+
+  .tarjeta,
+  .boton,
+  .opcion,
+  .experiencia-icono,
+  .progreso > div,
+  nav a::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .encabezado {
+    padding: 18px 6%;
+  }
+
+  .numero-seccion {
+    top: 20px;
+  }
+
+  .contenido {
+    padding: 110px 6% 90px;
+  }
+}
+
+@media (max-width: 600px) {
+  .encabezado,
+  .encabezado.desplazado {
+    position: absolute;
+    flex-direction: column;
+    align-items: flex-start;
+    background: linear-gradient(180deg, rgba(3, 6, 5, 0.85), transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+
+  .cinta-pista span {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* PORTADA DEL MUSEO VIRTUAL MAYA */
+
+.portada-maya {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+  color: #fff;
+  background:
+    linear-gradient(135deg, #071b19, #164c42 65%, #092c27);
+}
+
+.portada-maya__contenido {
+  max-width: 850px;
+}
+
+.portada-maya__etiqueta {
+  color: #e5c17c;
+  font-size: 13px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.portada-maya h1 {
+  margin: 24px 0;
+  color: #f3e6c8;
+  font-size: clamp(42px, 7vw, 84px);
+  line-height: 1.1;
+}
+
+.portada-maya p {
+  max-width: 680px;
+  margin: 0 auto 36px;
+  font-size: 19px;
+  line-height: 1.8;
+  color: #e2e9e5;
+}
+
+.portada-maya__boton {
+  display: inline-block;
+  padding: 15px 32px;
+  border-radius: 6px;
+  background: #d5ae62;
+  color: #122c26;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.portada-maya__boton:hover {
+  background: #f0cf8d;
+}
+
+.cinta-sitios {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 22px;
+  background: #102d28;
+  color: #e6c98c;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  .portada-maya {
+    min-height: 65vh;
+    padding: 60px 20px;
+  }
+
+  .portada-maya p {
+    font-size: 16px;
+  }
+
+  .cinta-sitios {
+    gap: 14px;
+    font-size: 11px;
+  }
 }

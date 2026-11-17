@@ -1,317 +1,82 @@
+/* ─────────────────────────────────────────────
+   MUSEO VIRTUAL MAYA — SISTEMA DE DISEÑO
+   Tema oscuro: basalto, jade, oro y piedra caliza
+   ───────────────────────────────────────────── */
 
-/* CONFIGURACIÓN GENERAL */
+:root {
+  /* Fondos (de más profundo a más claro) */
+  --obsidiana: #070c0b;
+  --basalto: #0b1210;
+  --piedra: #121b18;
+  --piedra-2: #19241f;
+  --piedra-3: #223029;
 
-#root {
-  width: 100%;
-  min-height: 100vh;
+  /* Texto */
+  --hueso: #ece5d4;
+  --niebla: #a9b3ab;
+  --niebla-2: #7f8b83;
+
+  /* Acentos */
+  --jade: #3fb597;
+  --jade-claro: #8fe0c6;
+  --jade-profundo: #1d6b58;
+  --oro: #d6ae5e;
+  --oro-claro: #ecd08e;
+  --oro-oscuro: #9c7a35;
+
+  /* Líneas y sombras */
+  --linea: rgba(214, 174, 94, 0.2);
+  --linea-suave: rgba(236, 229, 212, 0.08);
+  --sombra: 0 18px 50px rgba(0, 0, 0, 0.5);
+
+  /* Tipografía */
+  --fuente-titulo: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+  --fuente-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+    Arial, sans-serif;
+
+  color-scheme: dark;
+  font-family: var(--fuente-texto);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-.museo {
-  min-height: 100vh;
-  background-color: #f5f0e6;
-  color: #263b30;
-}
-
-/* ENCABEZADO */
-
-.encabezado {
-  background-color: #173d32;
-  color: white;
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.encabezado h2 {
-  margin: 0;
-  color: #e4bd69;
-}
-
-nav {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-}
-
-nav a:hover {
-  color: #e4bd69;
-}
-
-/* PORTADA */
-
-.portada {
-  min-height: 430px;
-  padding: 80px 8%;
-  background: linear-gradient(135deg, #173d32, #39654d);
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.portada h1 {
-  font-size: clamp(32px, 5vw, 54px);
-  max-width: 750px;
-  margin: 0 0 20px;
-}
-
-.portada p {
-  font-size: 18px;
-  max-width: 650px;
-  line-height: 1.7;
-}
-
-.boton {
-  background-color: #e4bd69;
-  color: #173d32;
-  padding: 14px 25px;
-  margin-top: 20px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-/* SECCIONES */
-
-.contenido {
-  padding: 65px 8%;
-  text-align: center;
-}
-
-.contenido:nth-child(odd) {
-  background-color: #eae2d2;
-}
-
-/* GALERÍA */
-
-.galeria {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-  margin-top: 35px;
-}
-
-.tarjeta {
-  background-color: white;
-  padding: 30px 20px;
-  border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
-  overflow: hidden;
-}
-
-.tarjeta:hover {
-  transform: translateY(-8px);
-}
-
-.tarjeta h3 {
-  color: #173d32;
-  font-size: 22px;
-}
-
-.tarjeta p {
-  color: #555;
-  line-height: 1.6;
-}
-
-/* FOTOGRAFÍAS */
-
-.imagen-pieza {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  border-radius: 10px;
-  display: block;
-  margin-bottom: 20px;
-}
-
-/* FILTROS */
-
-.filtros-catalogo {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 30px 0;
-}
-
-.filtro {
-  background-color: white;
-  color: #173d32;
-  border: 2px solid #173d32;
-  border-radius: 8px;
-  padding: 12px 20px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.filtro:hover {
-  background-color: #e4bd69;
-}
-
-.filtro.activo {
-  background-color: #173d32;
-  color: white;
-}
-
-.filtro:focus-visible {
-  outline: 3px solid #e4bd69;
-  outline-offset: 3px;
-}
-
-/* BOTÓN VER DETALLES */
-
-.boton-detalles {
-  background-color: #173d32;
-  color: white;
-  border: none;
-  padding: 12px 22px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
-  margin-top: 15px;
-  transition: background-color 0.3s ease;
-}
-
-.boton-detalles:hover {
-  background-color: #39654d;
-}
-
-.boton-detalles:focus-visible,
-.modal-cerrar:focus-visible {
-  outline: 3px solid #e4bd69;
-  outline-offset: 3px;
-}
-
-/* VENTANA DE DETALLES */
-
-.modal-fondo {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 1000;
-}
-
-.modal-contenido {
-  position: relative;
-  background-color: #fff;
-  color: #263b30;
-  width: 100%;
-  max-width: 650px;
-  max-height: 90vh;
-  overflow-y: auto;
-  border-radius: 15px;
-  padding: 30px;
-  text-align: center;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
-}
-
-.modal-cerrar {
-  position: absolute;
-  top: 12px;
-  right: 18px;
-  background: transparent;
-  border: none;
-  font-size: 32px;
-  color: #173d32;
-  cursor: pointer;
-}
-
-.modal-imagen {
-  width: 100%;
-  max-height: 350px;
-  object-fit: contain;
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-
-.modal-contenido h2 {
-  color: #173d32;
-  font-size: 28px;
-}
-
-.modal-contenido p {
-  color: #555;
-  line-height: 1.7;
-}
-
-/* PIE DE PÁGINA */
-
-footer {
-  background-color: #173d32;
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
-
-/* DISEÑO RESPONSIVO */
-
-@media (max-width: 768px) {
-  .galeria {
-    grid-template-columns: 1fr;
-  }
-
-  .modal-contenido {
-    padding: 22px;
-  }
-
-  .modal-imagen {
-    max-height: 260px;
-  }
-}
-
-@media (max-width: 600px) {
-  .encabezado {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  nav {
-    gap: 12px;
-  }
-
-  .portada {
-    padding: 65px 7%;
-  }
-
-  .filtro {
-    padding: 10px 14px;
-    font-size: 14px;
-  }
-}
-
-
-/* Ajustes de la ficha informativa */
-
-.modal-contenido {
-  max-height: 85vh;
-  overflow-y: auto;
+* {
   box-sizing: border-box;
 }
 
-.modal-contenido h3 {
-  color: #173d32;
-  margin-top: 22px;
-  margin-bottom: 8px;
+html {
+  scroll-behavior: smooth;
+  background: var(--obsidiana);
 }
 
-.modal-contenido p {
-  line-height: 1.7;
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--basalto);
+  color: var(--hueso);
+  line-height: 1.6;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+button,
+a,
+input {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Barra de desplazamiento sobria */
+* {
+  scrollbar-color: var(--piedra-3) var(--obsidiana);
+}
