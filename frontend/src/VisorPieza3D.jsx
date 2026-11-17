@@ -18,7 +18,8 @@ export default function VisorPieza3D({ piezaId = 1 }) {
 
     let activo = true
     let animacion = null
-    let presionando = false
+    const punteros = new Map()
+    let separacionAnterior = null
     let anteriorX = 0
     let anteriorY = 0
     let distancia = 4
@@ -132,19 +133,51 @@ export default function VisorPieza3D({ piezaId = 1 }) {
 
     const canvas = renderer.domElement
     function presionar(e) {
-      presionando = true
-      anteriorX = e.clientX
-      anteriorY = e.clientY
+      punteros.set(e.pointerId, { x: e.clientX, y: e.clientY })
       canvas.setPointerCapture(e.pointerId)
+      if (punteros.size === 1) {
+        anteriorX = e.clientX
+        anteriorY = e.clientY
+      }
+      if (punteros.size === 2) {
+        const [a, b] = [...punteros.values()]
+        separacionAnterior = Math.hypot(a.x - b.x, a.y - b.y)
+      }
     }
     function mover(e) {
-      if (!presionando) return
-      grupo.rotation.y += (e.clientX - anteriorX) * 0.01
-      grupo.rotation.x += (e.clientY - anteriorY) * 0.01
-      anteriorX = e.clientX
-      anteriorY = e.clientY
+      if (!punteros.has(e.pointerId)) return
+      punteros.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (punteros.size === 2) {
+        const [a, b] = [...punteros.values()]
+        const separacion = Math.hypot(a.x - b.x, a.y - b.y)
+        if (separacionAnterior !== null && separacionAnterior > 0) {
+          // Separar los dedos acerca la cámara; juntarlos la aleja.
+          distancia = THREE.MathUtils.clamp(
+            distancia * (separacionAnterior / separacion), 2, 10
+          )
+          camara.position.z = distancia
+        }
+        separacionAnterior = separacion
+      } else if (punteros.size === 1) {
+        grupo.rotation.y += (e.clientX - anteriorX) * 0.01
+        grupo.rotation.x += (e.clientY - anteriorY) * 0.01
+        anteriorX = e.clientX
+        anteriorY = e.clientY
+      }
     }
-    function soltar() { presionando = false }
+    function soltar(e) {
+      punteros.delete(e.pointerId)
+      separacionAnterior = null
+      if (punteros.size === 1) {
+        const restante = [...punteros.values()][0]
+        anteriorX = restante.x
+        anteriorY = restante.y
+      }
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId)
+      }
+    }
     function zoom(e) {
       e.preventDefault()
       distancia = THREE.MathUtils.clamp(distancia + e.deltaY * 0.004, 2, 10)
@@ -186,7 +219,7 @@ export default function VisorPieza3D({ piezaId = 1 }) {
       />
       {estado && <p role="status" style={{ textAlign: 'center' }}>{estado}</p>}
       <p style={{ textAlign: 'center' }}>
-        Arrastra para girar · Usa la rueda del mouse para acercar
+        Arrastra para girar · Usa la rueda del mouse o dos dedos para hacer zoom
       </p>
     </div>
   )
