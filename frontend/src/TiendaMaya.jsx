@@ -42,6 +42,7 @@ export default function TiendaMaya() {
   const [pedidoRealizado, setPedidoRealizado] = useState(null)
   const [procesando, setProcesando] = useState(false)
   const [errorPedido, setErrorPedido] = useState('')
+const [metodoPago, setMetodoPago] = useState('tarjeta_simulada')
 
   const articulos = productos.filter(
     (producto) => (carrito[producto.id] || 0) > 0
@@ -102,9 +103,10 @@ export default function TiendaMaya() {
           headers: {
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({
-            productos: productosPedido
-          })
+       body: JSON.stringify({
+  productos: productosPedido,
+  metodo_pago: metodoPago
+})
         }
       )
 
@@ -119,6 +121,19 @@ export default function TiendaMaya() {
       if (!Number.isInteger(datos.pedido_id)) {
         throw new Error(
           'El servidor no devolvió un número de pedido válido'
+        )
+      }
+
+      if (datos.estado_pago === 'rechazado') {
+        setErrorPedido(
+          'El pago de prueba fue rechazado. Puedes seleccionar otro método e intentarlo nuevamente.'
+        )
+        return
+      }
+
+      if (datos.estado_pago !== 'aprobado') {
+        throw new Error(
+          'El servidor no confirmó la aprobación del pago.'
         )
       }
 
@@ -302,6 +317,36 @@ export default function TiendaMaya() {
                   Total: {moneda(total)}
                 </strong>
               </p>
+
+<div className="tienda-metodo-pago">
+  <label htmlFor="metodo-pago">
+    <strong>Método de pago de prueba:</strong>
+  </label>
+
+  <select
+    id="metodo-pago"
+    value={metodoPago}
+    onChange={(e) => setMetodoPago(e.target.value)}
+    disabled={procesando}
+  >
+    <option value="tarjeta_simulada">
+      Tarjeta simulada (aprobado)
+    </option>
+
+    <option value="transferencia_simulada">
+      Transferencia simulada (aprobado)
+    </option>
+
+    <option value="demo">
+      Simular pago rechazado
+    </option>
+  </select>
+
+  <p>
+    Esta es una demostración académica.
+    No ingreses datos bancarios reales.
+  </p>
+</div>
 
               <button
                 className="tienda-boton"

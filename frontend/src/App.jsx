@@ -8,6 +8,7 @@ import './App.css'
 
 const SalaVirtual = lazy(() => import('./SalaVirtual'))
 const VisorPieza3D = lazy(() => import('./VisorPieza3D'))
+const RealidadAumentada = lazy(() => import('./RealidadAumentada'))
 
 const JuegoJeroglificos = lazy(() => import('./JuegoJeroglificos'))
 
@@ -833,6 +834,7 @@ function App() {
           <a href="#sala-virtual">Sala virtual</a>
 
           <a href="#experiencias">Experiencias</a>
+          <a href="#realidad-aumentada">Realidad aumentada</a>
 
           <a href="#tienda">Tienda</a>
 
@@ -1291,6 +1293,15 @@ function App() {
 
 
 
+        {/* REALIDAD AUMENTADA — SECCIÓN INDEPENDIENTE */}
+        <section className="contenido" id="realidad-aumentada">
+          <span className="numero-seccion" aria-hidden="true">04</span>
+          <span className="etiqueta-seccion">Exploración inmersiva</span>
+          <Suspense fallback={<p>Cargando realidad aumentada...</p>}>
+            <RealidadAumentada />
+          </Suspense>
+        </section>
+
         {/* TIENDA DE RÉPLICAS */}
 
         <TiendaMaya />
@@ -1320,6 +1331,7 @@ function App() {
             <a href="#sala-virtual">Sala virtual</a>
 
             <a href="#experiencias">Experiencias</a>
+          <a href="#realidad-aumentada">Realidad aumentada</a>
 
             <a href="#tienda">Tienda</a>
 

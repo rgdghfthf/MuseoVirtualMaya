@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Credenciales
+.env
+.env.*
+
+# Respaldos
+*.bak
+*.antes-mysql
+*.pagos-nuevo
+
+# Configuración local del editor
+.vscode/
+# Respaldos de la base de datos
+database/backups/
+
+# Respaldos anteriores del frontend
+documentacion/respaldos-frontend/
