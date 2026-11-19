@@ -9,6 +9,7 @@ import './App.css'
 const SalaVirtual = lazy(() => import('./SalaVirtual'))
 const VisorPieza3D = lazy(() => import('./VisorPieza3D'))
 const RealidadAumentada = lazy(() => import('./RealidadAumentada'))
+const KioscoMaya = lazy(() => import('./KioscoMaya'))
 
 const JuegoJeroglificos = lazy(() => import('./JuegoJeroglificos'))
 
@@ -1305,6 +1306,27 @@ function App() {
         {/* TIENDA DE RÉPLICAS */}
 
         <TiendaMaya />
+
+{/* KIOSCO INTERACTIVO MAYA */}
+<section className="contenido" id="kiosco-maya">
+  <Suspense fallback={<p>Cargando kiosco interactivo...</p>}>
+    <KioscoMaya
+  piezas={piezas}
+  onAbrirExperiencia={(id) => {
+    setExperienciaActiva(id)
+
+    requestAnimationFrame(() => {
+      document
+        .getElementById('experiencias')
+        ?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        })
+    })
+  }}
+/>
+  </Suspense>
+</section>
 
 
 

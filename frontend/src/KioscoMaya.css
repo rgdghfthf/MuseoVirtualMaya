@@ -1,0 +1,131 @@
+
+/* PANTALLA TÁCTIL DEL KIOSCO MAYA */
+
+.kiosco-maya {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #071b18;
+  border: 8px solid #b89450;
+  border-radius: 28px;
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.35),
+    inset 0 0 20px rgba(201, 164, 92, 0.15);
+}
+
+/* Encabezado */
+
+.kiosco-maya h2 {
+  color: #f2d28b;
+  font-size: clamp(25px, 4vw, 38px);
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.kiosco-maya h3 {
+  color: #f2d28b;
+  font-size: clamp(21px, 3vw, 28px);
+}
+
+.kiosco-maya p {
+  color: #f4f0e6;
+  line-height: 1.7;
+}
+
+/* Botones táctiles */
+
+.kiosco-maya button {
+  min-height: 65px;
+  border-radius: 14px;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  touch-action: manipulation;
+}
+
+.kiosco-maya button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(201, 164, 92, 0.3);
+}
+
+.kiosco-maya button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.kiosco-maya button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.kiosco-maya button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 600px) {
+  .kiosco-maya {
+    padding: 15px;
+    margin: 20px auto;
+    border-width: 5px;
+    border-radius: 18px;
+  }
+
+  .kiosco-maya button {
+    min-height: 75px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .kiosco-maya button {
+    transition: none;
+  }
+}
+
+
+/* ACABADO DE PANTALLA INTERACTIVA */
+
+.kiosco-maya {
+  position: relative;
+  overflow: hidden;
+  border-top: 14px solid #c9a45c;
+}
+
+/* Indicador superior del dispositivo */
+
+.kiosco-maya::before {
+  content: "MUSEO VIRTUAL MAYA  •  PANTALLA INTERACTIVA";
+  display: block;
+  padding: 12px 8px;
+  margin-bottom: 25px;
+  background: #19483f;
+  color: #f2d28b;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* Mejoras visuales para los botones */
+
+.kiosco-maya button {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.kiosco-maya button:hover:not(:disabled) {
+  border-color: #ffe1a0;
+}
+
+/* Adaptación para dispositivos móviles */
+
+@media (max-width: 600px) {
+  .kiosco-maya::before {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
