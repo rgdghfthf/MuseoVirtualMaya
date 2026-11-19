@@ -17,3 +17,7 @@ database/backups/
 
 # Respaldos anteriores del frontend
 documentacion/respaldos-frontend/
+# Archivos de prueba multimedia
+multimedia/procesados/audio-maya-final.mp3
+multimedia/procesados/prueba-audio-maya.mp3
+multimedia/video/prueba-video.mp4
